@@ -1,0 +1,14 @@
+{
+  "title": "B2B Lead & Tech-Stack Enricher Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "domains": {
+      "title": "Company Domains or URLs",
+      "type": "array",
+      "description": "List of B2B company domains or website URLs to enrich (up to 100 per run).",
+      "editor": "stringList",
+      "default": ["bahatechsoftware.com", "shopify.com"]
+    }
+  }
+}

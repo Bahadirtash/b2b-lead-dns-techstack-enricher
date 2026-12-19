@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "description": "Normalized company domain" },
+      "reachable": { "type": "boolean", "description": "HTTPS homepage reachable" },
+      "emails": { "type": "array", "description": "Extracted business contact emails" },
+      "emailCount": { "type": "integer", "description": "Count of extracted emails" },
+      "linkedin": { "type": "string", "description": "LinkedIn company URL" },
+      "instagram": { "type": "string", "description": "Instagram profile URL" },
+      "github": { "type": "string", "description": "GitHub organization URL" },
+      "techStack": { "type": "array", "description": "Detected technologies" },
+      "hasMx": { "type": "boolean", "description": "Valid DNS MX mail server found" },
+      "hasSpf": { "type": "boolean", "description": "Valid v=spf1 DNS record found" },
+      "hasDmarc": { "type": "boolean", "description": "Valid _dmarc DNS record found" },
+      "deliverabilityScore": { "type": "integer", "description": "0-100 B2B outreach & DNS readiness score" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Enriched B2B Leads",
+      "transformation": {
+        "fields": ["domain", "reachable", "emailCount", "emails", "linkedin", "instagram", "techStack", "hasMx", "hasSpf", "hasDmarc", "deliverabilityScore"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

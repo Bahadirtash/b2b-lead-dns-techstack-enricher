@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "b2b-lead-dns-techstack-enricher",
+  "title": "B2B Domain Email, Social, Tech-Stack & SPF/DMARC Lead Enricher (Rust)",
+  "description": "Ultra-fast 100% Rust B2B company domain enricher extracting verified contact emails, LinkedIn/Instagram/GitHub profiles, 14+ tech-stack signatures, and live MX/SPF/DMARC deliverability scores.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Enriched B2B Leads & DNS Deliverability Dataset",
+    "properties": {
+      "leads": {
+        "type": "string",
+        "title": "Enriched B2B Domain Leads",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}

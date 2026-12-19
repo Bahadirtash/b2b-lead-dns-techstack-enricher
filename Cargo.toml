@@ -1,0 +1,17 @@
+[package]
+name = "b2b-lead-dns-techstack-enricher"
+version = "1.0.0"
+edition = "2021"
+description = "100% Pure Rust B2B Domain Lead, Contact Email, Social Handle, Tech-Stack & MX/SPF/DMARC Deliverability Enricher (Apify Actor & Standby MCP Server)"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
