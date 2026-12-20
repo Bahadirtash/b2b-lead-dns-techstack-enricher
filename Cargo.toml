@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2021"
 description = "100% Pure Rust B2B Domain Lead, Contact Email, Social Handle, Tech-Stack & MX/SPF/DMARC Deliverability Enricher (Apify Actor & Standby MCP Server)"
 license = "MIT"
+repository = "https://github.com/Bahadirtash/b2b-lead-dns-techstack-enricher"
+homepage = "https://omni.bahatechsoftware.com"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["b2b", "dns", "dmarc", "leads", "mcp"]
+
+[workspace]
 
 [dependencies]
 serde = { version = "1.0", features = ["derive"] }
