@@ -1,0 +1,18 @@
+version: 1
+name: b2b-lead-dns-techstack-enricher
+description: "100% Rust B2B domain email, social, tech-stack and SPF/DMARC enricher (128MB)."
+runtime: container
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: /usr/local/bin/actor-bin
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xaDeB173949D1a810C77f4DF1647BdF011eb010de"
+  asset: usdc
+  tools:
+    - name: enrich_b2b_domains
+      price: "0.02"
+      description: "Enrich company domains with emails, socials, tech stack and MX/SPF/DMARC score"
