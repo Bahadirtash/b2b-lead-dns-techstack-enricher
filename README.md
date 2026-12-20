@@ -63,7 +63,7 @@ Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/se
 ## Official Packages, Extensions & Pro License
 
 - **crates.io (100% Pure Rust CLI):** `cargo install b2b-lead-dns-techstack-enricher` — [https://crates.io/crates/b2b-lead-dns-techstack-enricher](https://crates.io/crates/b2b-lead-dns-techstack-enricher)
-- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/@Bahadirtash/b2b-lead-dns-techstack-enricher](https://glama.ai/mcp/servers/@Bahadirtash/b2b-lead-dns-techstack-enricher)
+- **Glama.ai MCP Directory:** [https://glama.ai/mcp/servers/Bahadirtash/b2b-lead-dns-techstack-enricher](https://glama.ai/mcp/servers/Bahadirtash/b2b-lead-dns-techstack-enricher)
 - **Mozilla Firefox Add-on:** [https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/](https://addons.mozilla.org/en-US/firefox/addon/shieldmsp-live-spfdmarc-radar/)
 - **Open VSX (Cursor / Windsurf / VSCodium, Verified):** [https://open-vsx.org/namespace/bahatech](https://open-vsx.org/namespace/bahatech)
 - **24/7 x402 v2 / MonetizedMCP Endpoint (Base USDC):** `https://bahatech-revenue-engine-5imrbgsjoq-ew.a.run.app/mcp`
