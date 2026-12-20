@@ -1,3 +1,4 @@
+mod guard;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::collections::BTreeSet;
@@ -122,11 +123,7 @@ pub fn enrich_domain(raw_domain: &str) -> Value {
     }
 
     let url = format!("https://{dom}");
-    let html = Command::new("/usr/bin/curl")
-        .args(["-sSL", "--max-time", "8", "-A", "Mozilla/5.0 (compatible; BahaTechLeadBot/1.0)", &url])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let html = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechLeadBot/1.0)", 8, false, false);
 
     let html_low = html.to_ascii_lowercase();
     let emails = extract_emails(&html);
@@ -136,21 +133,9 @@ pub fn enrich_domain(raw_domain: &str) -> Value {
         .or_else(|| extract_social_link(&html_low, "linkedin.com/in/"));
     let github = extract_social_link(&html_low, "github.com/");
 
-    let mx_out = Command::new("dig")
-        .args(["+short", "MX", &dom])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
-    let spf_out = Command::new("dig")
-        .args(["+short", "TXT", &dom])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
-    let dmarc_out = Command::new("dig")
-        .args(["+short", "TXT", &format!("_dmarc.{dom}")])
-        .output()
-        .map(|o| String::from_utf8_lossy(&o.stdout).into_owned())
-        .unwrap_or_default();
+    let mx_out = guard::safe_dig("MX", &dom);
+    let spf_out = guard::safe_dig("TXT", &dom);
+    let dmarc_out = guard::safe_dig("TXT", &format!("_dmarc.{dom}"));
 
     let has_mx = !mx_out.trim().is_empty();
     let has_spf = spf_out.to_ascii_lowercase().contains("v=spf1");
@@ -287,10 +272,14 @@ fn handle_http(mut stream: TcpStream) {
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
     let mut content_len = 0usize;
+    let mut gw_secret = String::new();
     loop {
         let mut line = String::new();
         if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" || line == "\n" {
             break;
+        }
+        if line.to_ascii_lowercase().starts_with("x-mcpize-proxy-secret:") {
+            gw_secret = line.splitn(2, ':').nth(1).unwrap_or("").trim().to_string();
         }
         if let Some((k, v)) = line.split_once(':') {
             if k.trim().eq_ignore_ascii_case("content-length") {
@@ -316,6 +305,10 @@ fn handle_http(mut stream: TcpStream) {
         return;
     }
 
+    if method == "POST" && path.starts_with("/mcp") && !guard::gateway_allows(&gw_secret) {
+        send(&mut stream, 401, r#"{"error":"unauthorized gateway"}"#);
+        return;
+    }
     if method == "POST" && path.starts_with("/mcp") {
         let rpc: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
         let m = rpc.get("method").and_then(|s| s.as_str()).unwrap_or("");
