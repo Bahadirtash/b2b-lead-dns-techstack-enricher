@@ -1,5 +1,7 @@
 # 🦀 B2B Domain Email, Social, Tech-Stack & SPF/DMARC Lead Enricher (`100% Rust`)
 
+[![Bahadirtash/b2b-lead-dns-techstack-enricher MCP server](https://glama.ai/mcp/servers/Bahadirtash/b2b-lead-dns-techstack-enricher/badges/score.svg)](https://glama.ai/mcp/servers/Bahadirtash/b2b-lead-dns-techstack-enricher)
+
 Ultra-fast, zero-browser **100% Pure Rust** B2B company domain enrichment engine and **Standby MCP Server (`/mcp`)** built for **Clay, Apollo, n8n, Make.com, Zapier, HubSpot, and AI SDR Agents**.
 
 ## What This Actor Extracts Per Company Domain
@@ -39,3 +41,9 @@ Ultra-fast, zero-browser **100% Pure Rust** B2B company domain enrichment engine
 
 ## Enterprise Desktop & Unlimited API Suite
 Need unlimited offline enrichment + 14 enterprise compliance & security engines? Visit **[BahaTech OmniServices Enterprise Studio](https://omni.bahatechsoftware.com/)**.
+
+---
+
+## Inspect & Test Online (Glama MCP Directory)
+
+Inspect exported MCP tool schemas on [Glama MCP Servers](https://glama.ai/mcp/servers/Bahadirtash/b2b-lead-dns-techstack-enricher) or test JSON-RPC calls with [MCP Inspector](https://glama.ai/mcp/inspector).
